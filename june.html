@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>June 1757</title>
+<meta name="claude:search" content="A ten-minute historical strategy episode. You are Frederick the Great before Prague in June 1757, and you wage war by letter: judge which reports to believe, plant a false order on the Austrian commander Daun, then plan one battle at Kolin. Painted map on one side, letters on the other. Every lie has a clue, and the ending reveals the truth.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/june.css">
+</head>
+<body>
+<main>
+  <section id="ground" aria-label="The ground"><canvas id="map" role="img" aria-label="Map of the country between Prague and Czaslau"></canvas><div id="field" hidden></div></section>
+  <section id="desk">
+    <header><div><b id="date"></b><span id="place"></span></div><button id="again" aria-expanded="false">Letters</button></header>
+    <div id="page" tabindex="-1"></div>
+  </section>
+</main>
+<div id="end" hidden tabindex="-1"></div>
+<script src="js/data/places.js"></script>
+<script src="js/data/geo.js"></script>
+<script src="js/rules/map.js"></script>
+<script src="js/june/rules.js"></script>
+<script src="js/june/desk.js"></script>
+</body>
+</html>

@@ -37,6 +37,9 @@ class Proj:
 MAIN = dict(p=Proj(14.2, 51.0, 49.0, 53.0), x0=-430, y0=-410, w=860, h=765, z=9)
 EAST = dict(p=Proj(21.2, 54.7, 54.0, 55.5), x0=-115, y0=-120, w=230, h=200, z=8)
 
+# the ground of the June 1757 episode, painted closer; same projection, so places fall where the main map puts them
+JUNE = dict(p=MAIN['p'], x0=-6, y0=72, w=118, h=84, z=11)
+
 def fetch(url, path):
     if not os.path.exists(path):
         for k in range(4):
@@ -302,6 +305,7 @@ def paint(v, ppk, name, tag=''):
     # rivers and lakes, drawn at double size and brought down
     k = 2; lay = Image.new('L', (W * k, H * k)); d = ImageDraw.Draw(lay)
     for rank, nm, q in rivers(v):
+        if nm == 'Vltava': rank = 5.5      # the Moldau; the data ranks it as a stream, but Prague needs its river
         if rank > 8: continue
         w = (1.45 - min(rank, 8) * .125) * ppk * k * .95; pts = [tuple(p) for p in q * ppk * k]; d.line(pts, fill=255, width=max(2, int(round(w))), joint='curve')
     for f in ne('ne_10m_lakes'):
@@ -318,10 +322,10 @@ def paint(v, ppk, name, tag=''):
     want = ramp(f1 + ramp(h1, 250, 700) * .085 - ramp(h1, 1150, 1350) * .3, .585, .70) * .72
     if v is MAIN: want = want * np.where(ndi.zoom(lab, 1, order=0) == 0, .10, 1)
     rv = np.asarray(lay.resize((v['w'], v['h']), Image.BOX)) > 40
-    if v is MAIN:          # keep woods off the roads and away from the towns, so both stay easy to read
+    if v is not EAST:      # keep woods off the roads and away from the towns, so both stay easy to read
         clear = Image.new('L', (v['w'], v['h'])); d = ImageDraw.Draw(clear); g = open(ROOT + '/js/data/geo.js').read(); g = json.loads(g[g.index('F.geo=') + 6:g.rindex(';})')])
         for r in g['roads']:
-            q = [(r['p'][i] - v['x0'], r['p'][i+1] - v['y0']) for i in range(0, len(r['p']), 2)]; d.line(q, fill=255, width=2)
+            q = [(r['p'][i] - v['x0'], r['p'][i+1] - v['y0']) for i in range(0, len(r['p']), 2)]; d.line(q, fill=255, width=2 if v is MAIN else 1)
             for x, y in (q[0], q[-1]): d.ellipse([x - 4.5, y - 4.5, x + 4.5, y + 4.5], fill=255)
         rv = rv | (np.asarray(clear) > 0)
     step = 1.45; pts = []
@@ -348,6 +352,7 @@ def paint(v, ppk, name, tag=''):
     path = f'{ROOT}/assets/{tag}{name}.webp'; Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(path, quality=80, method=6); print(path, im.size, os.path.getsize(path) // 1024, 'KB', len(pts), 'trees')
 
 if WHAT in ('geo', 'all'): geo()
+if WHAT in ('june', 'all'): paint(JUNE, 14, 'summer', 'june-')
 if WHAT in ('paint', 'all') or WHAT in SEASONS:
     for s in SEASONS:
         if WHAT in SEASONS and s != WHAT: continue

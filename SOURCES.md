@@ -51,5 +51,15 @@ A caution: he often marched with far fewer men (13,000 in November), and small a
 - **Leuthen:** Prussia 33,000 (used in the prototype) or 36,000; Austria 65,000 in modern accounts, 80,000 in Carlyle.
 - **Schwerin's column in April:** 34,300 or 44,000.
 
+## The June episode (`june.html`)
+| Item | Status |
+|---|---|
+| The siege of Prague; Browne dying inside; Bevern watching Daun; Kolin on 18 June; Frederick leaving with 10,000 and Moritz following with 4,000; about 34,000 engaged and 13,773 lost | Sourced: Carlyle, read. Browne's wound and death, and Keith at the siege, are general knowledge |
+| Every letter, the miller, the grenadier, the forged reports | **Invented** |
+| Daun's strength of 34,000, 44,000 or 54,000 | Invented as a range. Accounts of the real battle commonly give 44,000 to 54,000 (general knowledge, to be checked) |
+| Taking 20,000 or 30,000 men from the siege | Invented choices |
+| Daun's opinion of Frederick, the battle odds, losses | Invented, balanced by `tests/june.test.js` |
+| The drawing of the field | A diagram, not a survey. Daun on the hills south of the road, facing north, is right |
+
 ## Fonts
 Spectral and UnifrakturMaguntia, SIL Open Font License; licences are in `assets/fonts/`.

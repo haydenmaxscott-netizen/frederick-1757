@@ -4,7 +4,7 @@
   const F = globalThis.FRD, M = F.map, C = F.campaign, V = F.view, P = F.places, { towns, provinces, powers } = P;
   const $ = id => document.getElementById(id), KEY = 'frederick1757.campaign', fmt = n => Math.round(n).toLocaleString('en-US');
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-  const DAY = [850, 260];                                          // milliseconds a day takes on screen
+  const DAY = [680, 208];                                          // milliseconds a day takes on screen
   let S = null, running = false, fast = false, track = null, clock = 0, last = 0, panel = null, newsTimer = 0, sheetFrom = null;
 
   /* ---------- saving: a convenience only, so the game must work without it ---------- */

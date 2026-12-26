@@ -17,6 +17,11 @@ The question at the heart of it: he cannot face everyone, so whom does he fight,
 
 **Left out on purpose:** dynasties, marriages, equipping regiments, detailed economies, 3D, unit control in battle, other generals. Suggest additions; do not build them unasked.
 
+## Under test: war by letter (December 2026)
+The owner found stage 1 too close to Master of Command. The proposed new heart is **letters and reputation**: the player never sees the enemy, judges reports that may be false, and shapes what the enemy commander believes of him.
+`june.html` is a ten-minute test of that idea, separate from stage 1. **Do not build stage 2 until the owner has played it and chosen.** If it is chosen, straggler counts, forced marches and detailed supply go.
+Rules for letters: every lie carries a clue the player can find, and the ending always reveals the truth.
+
 ## Stages: stop after each so the owner can play
 1. Map and marching — **built**
 2. Enemy armies, supply, scouting
@@ -35,11 +40,14 @@ From stage 2, scripted campaigns must show that no strategy always wins (target:
 | `js/rules/campaign.js` | Calendar, marching, one day at a time. Tuning numbers are in `RULE` |
 | `js/view/` | The painted map and the interface |
 | `tools/bake_map.py` | Makes the borders, road courses and three painted seasons from real terrain |
+| `june.html`, `css/june.css`, `js/june/` | The June 1757 episode: `rules.js` has rules and words, `desk.js` draws |
 | `prototype/` | The earlier real-time battle of Leuthen. Keep it working and unchanged. `sim.js` may become the watchable battle; its AI only knows Leuthen |
 
 ## Commands
     node --test tests/*.test.js                   rules, under a second
     node tests/browser.js [folder]                plays the real page, desktop and phone; needs Playwright
+    node tests/june-browser.js [folder]           the same for the June episode
+    python3 tools/bake_map.py CACHE june          the episode's closer map
     python3 tools/bake_map.py CACHE geo           after changing places.js
     python3 tools/bake_map.py CACHE summer        then each season (also autumn, winter; run all three at once)
 
