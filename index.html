@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frederick 1757</title>
+<meta name="claude:search" content="A historical strategy game on a painted map of central Europe in 1757. You are Frederick the Great and march his army between real towns by steady or forced marches, from spring to winter, while the calendar runs and the seasons change. Stage 1: map and marching. A campaign map game in the spirit of Crusader Kings and Master of Command.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="map" tabindex="0" aria-label="Map of central Europe. Drag to move, scroll or pinch to zoom, choose a town to see it or march there. The menu has a list of towns."></canvas>
+
+<header id="bar">
+  <button id="play" aria-label="Let the days run"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="playIcon" d="M5 3l12 7-12 7z"/></svg></button>
+  <div id="when"><b id="date"></b><span id="army"></span></div>
+  <button id="fast" aria-pressed="false" title="Run the days faster">Faster</button>
+  <button id="menuBtn" aria-expanded="false" aria-controls="panel">Menu</button>
+</header>
+
+<p id="news" role="status" aria-live="polite"></p>
+<button id="east" aria-label="East Prussia"><canvas id="eastMap" width="460" height="400"></canvas></button>
+<aside id="panel" aria-label="Details" hidden></aside>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <article>
+    <h1 id="sheetTitle">Frederick 1757</h1>
+    <div id="sheetText"></div>
+    <div class="row" id="sheetButtons"></div>
+  </article>
+</div>
+
+<script src="js/data/places.js"></script>
+<script src="js/data/geo.js"></script>
+<script src="js/data/history.js"></script>
+<script src="js/rules/map.js"></script>
+<script src="js/rules/campaign.js"></script>
+<script src="js/view/mapview.js"></script>
+<script src="js/view/ui.js"></script>
+</body>
+</html>

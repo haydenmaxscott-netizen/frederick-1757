@@ -25,7 +25,7 @@
     gone: .4, backResting: .15, backSteady: .06,                  // of those, how many never return, and how fast the rest come in
   };
   const speed = (pace, d) => RULE[pace] * RULE.ground[season(d)];
-  const MOOD = [[20, 'Fresh'], [45, 'In good order'], [70, 'Tired'], [101, 'Worn out']];
+  const MOOD = [[20, 'Fresh'], [45, 'Steady'], [70, 'Tired'], [101, 'Worn out']];
   const mood = S => MOOD.find(m => S.army.tired < m[0])[1];
 
   function newCampaign(seed) {
@@ -77,7 +77,7 @@
     if (A.behind && !(A.goal && A.pace === 'forced')) { const b = Math.min(A.behind, Math.max(20, Math.round(A.behind * (A.goal ? RULE.backSteady : RULE.backResting)))); A.behind -= b; A.men += b; }
     S.day++;
     const now = provinceOf(S);
-    if (now && from && now !== from) { const p = P.provinces[now], h = M.holder(now); ev.push({ kind: 'border', prov: now, text: 'The army enters ' + p.name + (h !== 'prussia' && M.holder(from) === 'prussia' ? ', and leaves Prussian ground' : '') + '.' }); }
+    if (now && from && now !== from) { const p = P.provinces[now], h = M.holder(now); ev.push({ kind: 'border', prov: now, text: 'The army enters ' + p.name + (h !== 'prussia' && M.holder(from) === 'prussia' ? ', leaving Prussian-held ground' : '') + '.' }); }
     if (A.goal && A.pos.town === A.goal) { ev.push({ kind: 'arrive', town: A.goal, text: 'The army reaches ' + P.towns[A.goal].name + '.' }); A.goal = null; }
     if (season(S.day) !== was) ev.push({ kind: 'season', text: season(S.day) === 'winter' ? 'Snow. Every march will be slower now.' : 'The autumn rains have come, and the roads are softening.' });
     if (S.day >= LAST) { S.over = true; A.goal = null; ev.push({ kind: 'end', text: 'The year is over. The army goes into winter quarters.' }); }
